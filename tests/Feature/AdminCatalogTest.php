@@ -243,7 +243,7 @@ class AdminCatalogTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('MUSCAT FRAGRANCES')
+            ->assertSee('Admin Portal')
             ->assertSee('ADMIN')
             ->assertSee('ZA')
             ->assertSee('Zumair Attar')

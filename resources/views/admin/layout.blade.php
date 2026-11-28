@@ -121,7 +121,7 @@
 
             <a class="admin-brand-inline" href="{{ route('admin.dashboard') }}">
                 <img class="admin-brand-logo" src="{{ asset('images/logo.webp') }}" alt="" width="28" height="28">
-                <span class="admin-brand-title">MUSCAT FRAGRANCES</span>
+                <span class="admin-brand-title">Admin Portal</span>
             </a>
 
             <span class="admin-role-pill">{{ $shortRoleBadge }}</span>
@@ -224,7 +224,7 @@
                @if ($prefs['open_new_tab_storefront'] ?? true) target="_blank" rel="noopener" @endif
                aria-label="View Storefront"
                title="View Storefront">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 3h6v6"/>
                     <path d="M10 14 21 3"/>
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -232,19 +232,17 @@
                 <span class="admin-storefront-label">View Storefront</span>
             </a>
 
+            <span class="admin-header-divider" aria-hidden="true"></span>
+
             <div class="admin-account-wrap" @click.outside="accountOpen = false">
                 <button type="button"
                         class="admin-avatar-btn"
                         @click="accountOpen = !accountOpen"
                         aria-haspopup="menu"
                         :aria-expanded="accountOpen.toString()"
-                        aria-label="Account menu"
-                        title="{{ $authUser->name }}">
+                        aria-label="Account menu — {{ $authUser->name }}"
+                        title="{{ $authUser->name }} ({{ $roleLabel }})">
                     <span class="admin-avatar-circle">{{ $initials }}</span>
-                    <span class="admin-avatar-name">{{ $authUser->name }}</span>
-                    <svg class="admin-avatar-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m6 9 6 6 6-6"/>
-                    </svg>
                 </button>
 
                 <div class="admin-account-menu" x-show="accountOpen" x-cloak role="menu">
