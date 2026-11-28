@@ -4,8 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <meta name="theme-color" content="#f5f1e9">
-    <title>@yield('title') — Muscat Fragrances</title>
+    <meta name="theme-color" content="#ffffff">
+    <title>@yield('title') — Admin Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 @php
@@ -283,6 +286,15 @@
                        return q === '' || text.toLowerCase().includes(q);
                    }
                }">
+            <div class="admin-sidebar-cta">
+                <a class="admin-compose-btn" href="{{ route('admin.products.create') }}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 5v14"/>
+                        <path d="M5 12h14"/>
+                    </svg>
+                    <span>Add New Product</span>
+                </a>
+            </div>
             <div class="admin-sidebar-search">
                 <label class="sr-only" for="admin-nav-filter">Filter navigation</label>
                 <input id="admin-nav-filter"
