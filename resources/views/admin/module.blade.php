@@ -3,11 +3,7 @@
 @section('title', $item['label'])
 
 @section('content')
-    <div class="admin-page-heading">
-        <div>
-            <p class="admin-eyebrow">{{ $section['title'] }}</p>
-            <h1>{{ $item['label'] }}</h1>
-        </div>
+    <div class="admin-page-toolbar">
         <div class="admin-header-actions">
             @if (! empty($item['tag']))
                 <span class="admin-badge admin-badge-sample">{{ $item['tag'] }}</span>

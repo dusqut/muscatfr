@@ -17,6 +17,8 @@
     $initials = $authUser->initials();
     $prefs = session('admin.preferences', ['sidebar_default' => 'expanded', 'open_new_tab_storefront' => true]);
     $defaultCollapsed = ($prefs['sidebar_default'] ?? 'expanded') === 'collapsed';
+    $headerSection = trim((string) $__env->yieldContent('page_section')) ?: ($adminActiveSection ?? '');
+    $headerTitle = trim((string) $__env->yieldContent('page_title')) ?: ($adminActiveTitle ?: trim((string) $__env->yieldContent('title')));
 @endphp
 <body class="admin-page"
       x-data="{
@@ -128,6 +130,15 @@
                     <span class="admin-brand-sub">ADMIN PORTAL</span>
                 </span>
             </a>
+
+            <span class="admin-header-divider admin-context-divider" aria-hidden="true"></span>
+
+            <div class="admin-header-context" aria-label="Current section and page">
+                @if ($headerSection !== '')
+                    <span class="admin-header-context-eyebrow">{{ $headerSection }}</span>
+                @endif
+                <h1 class="admin-header-context-title">{{ $headerTitle }}</h1>
+            </div>
         </div>
 
         <div class="admin-header-center" :class="{ 'is-mobile-open': mobileSearchOpen }">

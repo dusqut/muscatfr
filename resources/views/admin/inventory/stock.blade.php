@@ -3,11 +3,7 @@
 @section('title', $lowStockOnly ? 'Low Stock Alerts' : 'Stock Overview')
 
 @section('content')
-    <div class="admin-page-heading">
-        <div>
-            <p class="admin-eyebrow">INVENTORY</p>
-            <h1>{{ $lowStockOnly ? 'Low Stock Alerts' : 'Stock Overview' }}</h1>
-        </div>
+    <div class="admin-page-toolbar">
         <div class="admin-header-actions">
             <a class="{{ $lowStockOnly ? 'admin-secondary-button' : 'admin-primary-button' }}"
                href="{{ route('admin.inventory.stock-overview') }}">All Stock</a>

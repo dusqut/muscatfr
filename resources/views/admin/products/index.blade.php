@@ -3,11 +3,7 @@
 @section('title', __('admin.products'))
 
 @section('content')
-    <div class="admin-page-heading">
-        <div>
-            <p class="admin-eyebrow">{{ __('admin.catalog') }}</p>
-            <h1>{{ __('admin.products') }}</h1>
-        </div>
+    <div class="admin-page-toolbar">
         <a class="admin-primary-button" href="{{ route('admin.products.create') }}">{{ __('admin.add_product') }}</a>
     </div>
 

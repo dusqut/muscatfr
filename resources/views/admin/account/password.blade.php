@@ -1,13 +1,11 @@
 @extends('admin.layout')
 
 @section('title', 'Change Password')
+@section('page_section', 'SECURITY')
+@section('page_title', 'Change Password')
 
 @section('content')
-    <div class="admin-page-heading">
-        <div>
-            <p class="admin-eyebrow">SECURITY</p>
-            <h1>Change Password</h1>
-        </div>
+    <div class="admin-page-toolbar">
         <a class="admin-secondary-button" href="{{ route('admin.account.profile') }}">My Profile</a>
     </div>
 

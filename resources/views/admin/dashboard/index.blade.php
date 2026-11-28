@@ -3,11 +3,7 @@
 @section('title', 'Dashboard Overview')
 
 @section('content')
-    <div class="admin-page-heading">
-        <div>
-            <p class="admin-eyebrow">DASHBOARD</p>
-            <h1>Overview</h1>
-        </div>
+    <div class="admin-page-toolbar">
         <div class="admin-header-actions">
             <a class="admin-secondary-button" href="{{ route('admin.products.index') }}">All Products</a>
             <a class="admin-primary-button" href="{{ route('admin.products.create') }}">Add New Product</a>

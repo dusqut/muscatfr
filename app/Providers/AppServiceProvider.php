@@ -18,7 +18,23 @@ class AppServiceProvider extends ServiceProvider
     {
         View::composer('admin.layout', function ($view): void {
             $counts = AdminNavigation::counts();
-            $view->with('adminNavigation', AdminNavigation::sidebar($counts));
+            $navigation = AdminNavigation::sidebar($counts);
+            $activeSection = null;
+            $activeTitle = null;
+
+            foreach ($navigation as $section) {
+                foreach ($section['items'] as $item) {
+                    if (! empty($item['active'])) {
+                        $activeSection = $section['title'];
+                        $activeTitle = $item['label'];
+                        break 2;
+                    }
+                }
+            }
+
+            $view->with('adminNavigation', $navigation);
+            $view->with('adminActiveSection', $activeSection);
+            $view->with('adminActiveTitle', $activeTitle);
             $view->with('adminUnreadCount', $counts['tasks_count'] ?? 0);
         });
 

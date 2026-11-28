@@ -1,13 +1,11 @@
 @extends('admin.layout')
 
 @section('title', 'My Profile')
+@section('page_section', 'ACCOUNT')
+@section('page_title', 'My Profile')
 
 @section('content')
-    <div class="admin-page-heading">
-        <div>
-            <p class="admin-eyebrow">ACCOUNT</p>
-            <h1>My Profile</h1>
-        </div>
+    <div class="admin-page-toolbar">
         <a class="admin-secondary-button" href="{{ route('admin.dashboard') }}">Back to Overview</a>
     </div>
 

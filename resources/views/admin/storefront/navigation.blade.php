@@ -3,11 +3,7 @@
 @section('title', 'Navigation & Menus')
 
 @section('content')
-    <div class="admin-page-heading">
-        <div>
-            <p class="admin-eyebrow">STOREFRONT &amp; CONTENT</p>
-            <h1>Navigation &amp; Menus</h1>
-        </div>
+    <div class="admin-page-toolbar">
         <a class="admin-secondary-button" href="{{ rtrim((string) config('app.url'), '/') . '/en' }}" target="_blank" rel="noopener">Preview Storefront</a>
     </div>
 

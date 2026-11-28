@@ -1,13 +1,11 @@
 @extends('admin.layout')
 
 @section('title', $product->exists ? __('admin.edit_product') : __('admin.add_product'))
+@section('page_section', __('admin.catalog'))
+@section('page_title', $product->exists ? __('admin.edit_product') : __('admin.add_product'))
 
 @section('content')
-    <div class="admin-page-heading">
-        <div>
-            <p class="admin-eyebrow">{{ __('admin.catalog') }}</p>
-            <h1>{{ $product->exists ? __('admin.edit_product') : __('admin.add_product') }}</h1>
-        </div>
+    <div class="admin-page-toolbar">
         <a class="admin-text-link" href="{{ route('admin.products.index') }}">{{ __('admin.back_to_products') }}</a>
     </div>
 

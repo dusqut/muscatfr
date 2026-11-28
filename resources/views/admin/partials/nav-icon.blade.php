@@ -4,7 +4,7 @@
     $fill = $active ? 'rgba(15, 82, 73, 0.16)' : 'none';
 @endphp
 
-<svg class="admin-nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="{{ $fill }}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="admin-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="{{ $fill }}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     @switch($key)
         @case('overview')
             <rect x="3" y="3" width="7" height="9" rx="1.5"/>

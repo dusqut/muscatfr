@@ -3,11 +3,7 @@
 @section('title', 'Users & Roles')
 
 @section('content')
-    <div class="admin-page-heading">
-        <div>
-            <p class="admin-eyebrow">SETTINGS &amp; ADMINISTRATION</p>
-            <h1>Users &amp; Roles</h1>
-        </div>
+    <div class="admin-page-toolbar">
         <a class="admin-secondary-button" href="{{ route('admin.dashboard') }}">Back to Overview</a>
     </div>
 
