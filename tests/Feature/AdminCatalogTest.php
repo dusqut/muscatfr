@@ -244,7 +244,7 @@ class AdminCatalogTest extends TestCase
             ->get(route('admin.dashboard'))
             ->assertOk()
             ->assertSee('Admin Portal')
-            ->assertSee('ADMIN')
+            ->assertSee('<sup class="admin-role-sup">Admin</sup>', false)
             ->assertSee('ZA')
             ->assertSee('Zumair Attar')
             ->assertSee('Super Administrator')

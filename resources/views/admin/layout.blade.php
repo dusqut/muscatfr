@@ -13,7 +13,7 @@
 </head>
 @php
     $authUser = auth()->user();
-    $shortRoleBadge = $authUser->role === 'admin' ? 'ADMIN' : strtoupper(str_replace('_', ' ', $authUser->role));
+    $shortRoleBadge = $authUser->role === 'admin' ? 'Admin' : ucwords(str_replace('_', ' ', $authUser->role));
     $roleLabel = $authUser->roleLabel();
     $initials = $authUser->initials();
     $prefs = session('admin.preferences', ['sidebar_default' => 'expanded', 'open_new_tab_storefront' => true]);
@@ -124,10 +124,8 @@
 
             <a class="admin-brand-inline" href="{{ route('admin.dashboard') }}">
                 <img class="admin-brand-logo" src="{{ asset('images/logo.webp') }}" alt="" width="28" height="28">
-                <span class="admin-brand-title">Admin Portal</span>
+                <span class="admin-brand-title">Admin Portal<sup class="admin-role-sup">{{ $shortRoleBadge }}</sup></span>
             </a>
-
-            <span class="admin-role-pill">{{ $shortRoleBadge }}</span>
         </div>
 
         <div class="admin-header-center" :class="{ 'is-mobile-open': mobileSearchOpen }">
