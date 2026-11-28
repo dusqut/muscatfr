@@ -225,14 +225,14 @@
             <a class="admin-storefront-btn"
                href="{{ config('app.url') }}"
                @if ($prefs['open_new_tab_storefront'] ?? true) target="_blank" rel="noopener" @endif
-               aria-label="View Storefront"
-               title="View Storefront">
+               aria-label="Storefront"
+               title="Storefront">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 3h6v6"/>
                     <path d="M10 14 21 3"/>
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                 </svg>
-                <span class="admin-storefront-label">View Storefront</span>
+                <span class="admin-storefront-label">Storefront</span>
             </a>
 
             <span class="admin-header-divider" aria-hidden="true"></span>
@@ -246,7 +246,6 @@
                         aria-label="Account menu — {{ $authUser->name }}"
                         title="{{ $authUser->name }} ({{ $roleLabel }})">
                     <span class="admin-avatar-circle">{{ $initials }}</span>
-                    <span class="admin-avatar-name">{{ $authUser->name }}</span>
                 </button>
 
                 <div class="admin-account-menu" x-show="accountOpen" x-cloak role="menu">
@@ -320,7 +319,10 @@
                                     <a href="{{ $item['url'] }}"
                                        class="admin-nav-link {{ $item['active'] ? 'is-active' : '' }}"
                                        @if ($item['active']) aria-current="page" @endif>
-                                        <span class="admin-nav-label">{{ $item['label'] }}</span>
+                                        <span class="admin-nav-main">
+                                            @include('admin.partials.nav-icon', ['key' => $item['key'], 'active' => $item['active']])
+                                            <span class="admin-nav-label">{{ $item['label'] }}</span>
+                                        </span>
                                         @if (! empty($item['badge']))
                                             <span class="admin-nav-badge {{ ($item['status'] ?? '') === 'phase_2' ? 'is-phase' : (($item['status'] ?? '') === 'later' ? 'is-later' : 'is-count') }}">
                                                 {{ $item['badge'] }}
