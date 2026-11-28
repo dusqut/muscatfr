@@ -13,7 +13,6 @@
 </head>
 @php
     $authUser = auth()->user();
-    $shortRoleBadge = $authUser->role === 'admin' ? 'Admin' : ucwords(str_replace('_', ' ', $authUser->role));
     $roleLabel = $authUser->roleLabel();
     $initials = $authUser->initials();
     $prefs = session('admin.preferences', ['sidebar_default' => 'expanded', 'open_new_tab_storefront' => true]);
@@ -123,8 +122,11 @@
             </button>
 
             <a class="admin-brand-inline" href="{{ route('admin.dashboard') }}">
-                <img class="admin-brand-logo" src="{{ asset('images/logo.webp') }}" alt="" width="28" height="28">
-                <span class="admin-brand-title">Admin Portal<sup class="admin-role-sup">{{ $shortRoleBadge }}</sup></span>
+                <img class="admin-brand-logo" src="{{ asset('images/logo.webp') }}" alt="" width="30" height="30">
+                <span class="admin-brand-stack">
+                    <span class="admin-brand-title">MUSCAT FRAGRANCES</span>
+                    <span class="admin-brand-sub">ADMIN PORTAL</span>
+                </span>
             </a>
         </div>
 
@@ -244,6 +246,7 @@
                         aria-label="Account menu — {{ $authUser->name }}"
                         title="{{ $authUser->name }} ({{ $roleLabel }})">
                     <span class="admin-avatar-circle">{{ $initials }}</span>
+                    <span class="admin-avatar-name">{{ $authUser->name }}</span>
                 </button>
 
                 <div class="admin-account-menu" x-show="accountOpen" x-cloak role="menu">
@@ -284,15 +287,6 @@
                        return q === '' || text.toLowerCase().includes(q);
                    }
                }">
-            <div class="admin-sidebar-cta">
-                <a class="admin-compose-btn" href="{{ route('admin.products.create') }}">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 5v14"/>
-                        <path d="M5 12h14"/>
-                    </svg>
-                    <span>Add New Product</span>
-                </a>
-            </div>
             <div class="admin-sidebar-search">
                 <label class="sr-only" for="admin-nav-filter">Filter navigation</label>
                 <input id="admin-nav-filter"
