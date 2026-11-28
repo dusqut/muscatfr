@@ -10,9 +10,9 @@
 </head>
 @php
     $authUser = auth()->user();
-    $roleLabel = strtoupper(str_replace('_', ' ', $authUser->role));
-    $nameParts = preg_split('/\s+/', trim((string) $authUser->name)) ?: ['A'];
-    $initials = strtoupper(mb_substr($nameParts[0], 0, 1) . (isset($nameParts[1]) ? mb_substr($nameParts[1], 0, 1) : ''));
+    $shortRoleBadge = $authUser->role === 'admin' ? 'ADMIN' : strtoupper(str_replace('_', ' ', $authUser->role));
+    $roleLabel = $authUser->roleLabel();
+    $initials = $authUser->initials();
     $prefs = session('admin.preferences', ['sidebar_default' => 'expanded', 'open_new_tab_storefront' => true]);
     $defaultCollapsed = ($prefs['sidebar_default'] ?? 'expanded') === 'collapsed';
 @endphp
@@ -124,7 +124,7 @@
                 <span class="admin-brand-title">MUSCAT FRAGRANCES</span>
             </a>
 
-            <span class="admin-role-pill">{{ $roleLabel }}</span>
+            <span class="admin-role-pill">{{ $shortRoleBadge }}</span>
         </div>
 
         <div class="admin-header-center" :class="{ 'is-mobile-open': mobileSearchOpen }">
@@ -241,6 +241,7 @@
                         aria-label="Account menu"
                         title="{{ $authUser->name }}">
                     <span class="admin-avatar-circle">{{ $initials }}</span>
+                    <span class="admin-avatar-name">{{ $authUser->name }}</span>
                     <svg class="admin-avatar-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m6 9 6 6 6-6"/>
                     </svg>

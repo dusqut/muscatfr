@@ -233,13 +233,21 @@ class AdminCatalogTest extends TestCase
     public function test_admin_header_search_and_account_pages_work(): void
     {
         $this->seed(CatalogSampleSeeder::class);
-        $admin = $this->user('admin');
+        $admin = User::query()->create([
+            'name' => 'Zumair Attar',
+            'email' => 'zumair@example.test',
+            'password' => Hash::make('catalog-test-password'),
+            'role' => 'admin',
+        ]);
 
         $this->actingAs($admin)
             ->get(route('admin.dashboard'))
             ->assertOk()
             ->assertSee('MUSCAT FRAGRANCES')
             ->assertSee('ADMIN')
+            ->assertSee('ZA')
+            ->assertSee('Zumair Attar')
+            ->assertSee('Super Administrator')
             ->assertSee('Search orders, products, customers...')
             ->assertSee('View Storefront')
             ->assertSee('My Profile')

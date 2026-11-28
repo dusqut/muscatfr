@@ -29,7 +29,7 @@
                         <td>{{ $user->email }}</td>
                         <td>
                             <span class="admin-badge {{ $user->canManageCatalog() ? 'admin-badge-published' : 'admin-badge-draft' }}">
-                                {{ $user->role }}
+                                {{ $user->roleLabel() }}
                             </span>
                         </td>
                         <td>{{ $user->canManageCatalog() ? 'Allowed' : 'Customer only' }}</td>

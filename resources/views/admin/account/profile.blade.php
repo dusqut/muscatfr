@@ -37,7 +37,7 @@
                 </div>
                 <div class="admin-field">
                     <label>Assigned Role</label>
-                    <input value="{{ strtoupper(str_replace('_', ' ', $user->role)) }}" disabled>
+                    <input value="{{ $user->roleLabel() }}" disabled>
                 </div>
             </div>
         </section>
