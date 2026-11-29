@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\TelegramSecurityAlert;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -32,7 +33,8 @@ class AdminAuthController
 
         $request->session()->regenerate();
 
-        if (! $request->user()?->canManageCatalog()) {
+        $user = $request->user();
+        if (! $user?->canManageCatalog()) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
@@ -41,6 +43,8 @@ class AdminAuthController
                 ->route('admin.login')
                 ->withErrors(['email' => __('admin.invalid_credentials')]);
         }
+
+        TelegramSecurityAlert::sendAdminLoginAlert($user, $request);
 
         return redirect()->intended(route('admin.dashboard'));
     }

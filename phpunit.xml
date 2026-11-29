@@ -18,5 +18,7 @@
         <env name="SESSION_DRIVER" value="array"/>
         <env name="CACHE_STORE" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="TELEGRAM_BOT_TOKEN" value=""/>
+        <env name="TELEGRAM_SECURITY_CHAT_ID" value=""/>
     </php>
 </phpunit>

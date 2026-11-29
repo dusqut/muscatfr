@@ -11,6 +11,7 @@ use Database\Seeders\CatalogSampleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -296,6 +297,57 @@ class AdminCatalogTest extends TestCase
                 'open_new_tab_storefront' => '1',
             ])
             ->assertRedirect(route('admin.account.preferences'));
+    }
+
+    public function test_admin_login_sends_telegram_security_alert_when_configured(): void
+    {
+        config([
+            'services.telegram.bot_token' => 'test-bot-token',
+            'services.telegram.security_chat_id' => '8707317656',
+        ]);
+
+        Http::fake([
+            'https://api.telegram.org/bot*/sendMessage' => Http::response(['ok' => true, 'result' => ['message_id' => 1]], 200),
+        ]);
+
+        $admin = $this->user('admin');
+
+        $this->withHeaders(['CF-Connecting-IP' => '203.0.113.42'])
+            ->post(route('admin.login.submit'), [
+                'email' => $admin->email,
+                'password' => 'catalog-test-password',
+            ])
+            ->assertRedirect(route('admin.dashboard'));
+
+        Http::assertSent(function ($request) use ($admin): bool {
+            $data = $request->data();
+
+            return $request->url() === 'https://api.telegram.org/bottest-bot-token/sendMessage'
+                && ($data['chat_id'] ?? null) === '8707317656'
+                && str_contains($data['text'] ?? '', $admin->email)
+                && str_contains($data['text'] ?? '', '203.0.113.42');
+        });
+    }
+
+    public function test_admin_login_succeeds_even_if_telegram_alert_fails(): void
+    {
+        config([
+            'services.telegram.bot_token' => 'test-bot-token',
+            'services.telegram.security_chat_id' => '8707317656',
+        ]);
+
+        Http::fake([
+            'https://api.telegram.org/bot*/sendMessage' => Http::response(['ok' => false, 'description' => 'Bad Request'], 400),
+        ]);
+
+        $admin = $this->user('admin');
+
+        $this->post(route('admin.login.submit'), [
+            'email' => $admin->email,
+            'password' => 'catalog-test-password',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($admin);
     }
 
     private function user(string $role): User
