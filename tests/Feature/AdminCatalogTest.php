@@ -56,6 +56,8 @@ class AdminCatalogTest extends TestCase
         $response = $this->get(route('admin.dashboard'))
             ->assertOk()
             ->assertSee('Overview')
+            ->assertSee('Revenue Generated')
+            ->assertSee('Sales Count')
             ->assertSee('Demo Oud 01');
 
         foreach ([

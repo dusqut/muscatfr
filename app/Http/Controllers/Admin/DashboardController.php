@@ -8,12 +8,40 @@ use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\User;
 use App\Support\AdminNavigation;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class DashboardController
 {
     public function index(): View
     {
+        $hasOrdersTable = Schema::hasTable('orders');
+        $revenueOmr = 0.0;
+        $salesCount = 0;
+        $pendingOrdersCount = 0;
+        $totalOrdersCount = 0;
+
+        if ($hasOrdersTable) {
+            $paidStatuses = ['paid', 'settled', 'completed'];
+            $revenueOmr = (float) DB::table('orders')
+                ->whereIn('status', $paidStatuses)
+                ->sum('total_omr');
+            $salesCount = (int) DB::table('orders')
+                ->whereIn('status', $paidStatuses)
+                ->count();
+            $pendingOrdersCount = (int) DB::table('orders')
+                ->where('status', 'pending')
+                ->count();
+            $totalOrdersCount = (int) DB::table('orders')->count();
+        }
+
+        $avgOrderValueOmr = $salesCount > 0 ? ($revenueOmr / $salesCount) : 0.0;
+        $customersCount = (int) User::query()->where('role', 'customer')->count();
+        $catalogStockValueOmr = (float) ProductVariant::query()
+            ->selectRaw('COALESCE(SUM(price * stock_on_hand), 0) as total')
+            ->value('total');
+
         $totalProducts = Product::query()->count();
         $publishedProducts = Product::query()->where('status', 'published')->count();
         $draftProducts = Product::query()->where('status', 'draft')->count();
@@ -48,6 +76,14 @@ class DashboardController
 
         return view('admin.dashboard.index', [
             'metrics' => [
+                'has_orders_table' => $hasOrdersTable,
+                'revenue_omr' => $revenueOmr,
+                'sales_count' => $salesCount,
+                'pending_orders_count' => $pendingOrdersCount,
+                'total_orders_count' => $totalOrdersCount,
+                'avg_order_value_omr' => $avgOrderValueOmr,
+                'customers_count' => $customersCount,
+                'catalog_stock_value_omr' => $catalogStockValueOmr,
                 'total_products' => $totalProducts,
                 'published_products' => $publishedProducts,
                 'draft_products' => $draftProducts,

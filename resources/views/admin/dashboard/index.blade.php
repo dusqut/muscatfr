@@ -10,7 +10,42 @@
         </div>
     </div>
 
-    <section class="admin-kpi-grid" aria-label="Store metrics">
+    <section class="admin-kpi-grid admin-kpi-grid--primary" aria-label="Sales and revenue metrics">
+        <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Revenue Generated</p>
+            <p class="admin-kpi-value">OMR {{ number_format($metrics['revenue_omr'], 3) }}</p>
+            <p class="admin-kpi-meta">
+                @if ($metrics['has_orders_table'])
+                    Confirmed &amp; paid orders
+                @else
+                    <a class="admin-text-link" href="{{ route('admin.module', ['section' => 'reports', 'slug' => 'sales-reports']) }}">Sales reports</a>
+                @endif
+            </p>
+        </article>
+
+        <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Sales Count</p>
+            <p class="admin-kpi-value">{{ number_format($metrics['sales_count']) }}</p>
+            <p class="admin-kpi-meta">
+                {{ number_format($metrics['pending_orders_count']) }} pending ·
+                <a class="admin-text-link" href="{{ route('admin.module', ['section' => 'orders', 'slug' => 'orders']) }}">{{ number_format($metrics['total_orders_count']) }} orders</a>
+            </p>
+        </article>
+
+        <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Avg. Order Value</p>
+            <p class="admin-kpi-value">OMR {{ number_format($metrics['avg_order_value_omr'], 3) }}</p>
+            <p class="admin-kpi-meta">Across completed checkouts</p>
+        </article>
+
+        <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Customers &amp; Stock Value</p>
+            <p class="admin-kpi-value">{{ number_format($metrics['customers_count']) }}</p>
+            <p class="admin-kpi-meta">Stock valuation OMR {{ number_format($metrics['catalog_stock_value_omr'], 3) }}</p>
+        </article>
+    </section>
+
+    <section class="admin-kpi-grid admin-kpi-grid--compact" aria-label="Store metrics">
         <article class="admin-kpi-card">
             <p class="admin-kpi-label">Products in Catalog</p>
             <p class="admin-kpi-value">{{ $metrics['total_products'] }}</p>
