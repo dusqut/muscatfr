@@ -12,21 +12,36 @@
                 </a>
                 <a class="text-link" href="#story">{{ __('store.hero.secondary_cta') }}</a>
             </div>
-            <div class="hero-index"><span>01</span><span class="index-line"></span><span>03</span></div>
+            <div class="hero-index"><span>01</span><span class="index-line"></span><span>04</span></div>
         </div>
 
-        <div class="hero-art" role="img" aria-label="{{ __('store.hero.art_label') }}">
-            <div class="art-orbit orbit-one"></div>
-            <div class="art-orbit orbit-two"></div>
-            <div class="art-sun"></div>
-            <div class="art-bottle">
-                <div class="bottle-cap"></div>
-                <div class="bottle-neck"></div>
-                <div class="bottle-body"><span>M</span></div>
+        <div class="hero-categories-wrap" aria-label="{{ __('store.hero.categories_label') }}">
+            <div class="hero-categories-grid">
+                <a class="hero-category-card" href="{{ route('store.shop', ['locale' => $locale, 'category' => 'oud']) }}">
+                    <div class="hero-category-media">
+                        <img src="{{ asset('images/categories/oud-woody.jpg') }}" alt="{{ __('store.hero.cat_oud_woody') }}" loading="eager">
+                    </div>
+                    <span class="hero-category-title">{{ __('store.hero.cat_oud_woody') }}</span>
+                </a>
+                <a class="hero-category-card" href="{{ route('store.shop', ['locale' => $locale, 'category' => 'floral']) }}">
+                    <div class="hero-category-media">
+                        <img src="{{ asset('images/categories/floral.jpg') }}" alt="{{ __('store.hero.cat_floral') }}" loading="eager">
+                    </div>
+                    <span class="hero-category-title">{{ __('store.hero.cat_floral') }}</span>
+                </a>
+                <a class="hero-category-card" href="{{ route('store.shop', ['locale' => $locale, 'category' => 'amber']) }}">
+                    <div class="hero-category-media">
+                        <img src="{{ asset('images/categories/amber-warm.jpg') }}" alt="{{ __('store.hero.cat_amber_warm') }}" loading="eager">
+                    </div>
+                    <span class="hero-category-title">{{ __('store.hero.cat_amber_warm') }}</span>
+                </a>
+                <a class="hero-category-card" href="{{ route('store.shop', ['locale' => $locale, 'category' => 'fresh-aquatic']) }}">
+                    <div class="hero-category-media">
+                        <img src="{{ asset('images/categories/fresh-aquatic.jpg') }}" alt="{{ __('store.hero.cat_fresh_aquatic') }}" loading="eager">
+                    </div>
+                    <span class="hero-category-title">{{ __('store.hero.cat_fresh_aquatic') }}</span>
+                </a>
             </div>
-            <span class="art-vertical">MUSCAT · OMAN</span>
-            <p class="art-caption">{{ __('store.hero.art_caption') }}</p>
-            <span class="art-number">01</span>
         </div>
     </section>
 

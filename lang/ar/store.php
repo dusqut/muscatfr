@@ -120,6 +120,11 @@ return [
         'secondary_cta' => 'رسالة من مسقط',
         'art_label' => 'تأمل في العطر',
         'art_caption' => 'دفءٌ يسكن لحظة.',
+        'categories_label' => 'فئات العطور',
+        'cat_oud_woody' => 'العود والأخشاب',
+        'cat_floral' => 'الأزهار',
+        'cat_amber_warm' => 'العنبر والدفء',
+        'cat_fresh_aquatic' => 'الانتعاش المائي',
     ],
     'intro' => [
         'eyebrow' => 'فنّ التفاصيل اليومية',

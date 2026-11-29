@@ -22,6 +22,7 @@ class CatalogSampleSeeder extends Seeder
                 ['slug' => 'oud', 'name_en' => 'Oud', 'name_ar' => 'العود', 'sort_order' => 1],
                 ['slug' => 'floral', 'name_en' => 'Floral', 'name_ar' => 'الأزهار', 'sort_order' => 2],
                 ['slug' => 'amber', 'name_en' => 'Amber', 'name_ar' => 'العنبر', 'sort_order' => 3],
+                ['slug' => 'fresh-aquatic', 'name_en' => 'Fresh & Aquatic', 'name_ar' => 'الانتعاش المائي', 'sort_order' => 4],
             ])->mapWithKeys(function (array $category): array {
                 $model = Category::firstOrCreate(
                     ['slug' => $category['slug']],

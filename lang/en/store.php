@@ -120,6 +120,11 @@ return [
         'secondary_cta' => 'A note from Muscat',
         'art_label' => 'A study in scent',
         'art_caption' => 'Warmth, held in a moment.',
+        'categories_label' => 'Fragrance categories',
+        'cat_oud_woody' => 'Oud & Woody',
+        'cat_floral' => 'Floral',
+        'cat_amber_warm' => 'Amber & Warm',
+        'cat_fresh_aquatic' => 'Fresh & Aquatic',
     ],
     'intro' => [
         'eyebrow' => 'THE ART OF THE EVERYDAY',

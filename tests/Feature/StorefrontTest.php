@@ -42,6 +42,12 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertSee('<html lang="en" dir="ltr">', false)
             ->assertSee('Find the scent that feels like', false)
+            ->assertSee('Oud &amp; Woody', false)
+            ->assertSee('Floral')
+            ->assertSee('Amber &amp; Warm', false)
+            ->assertSee('Fresh &amp; Aquatic', false)
+            ->assertSee('category=fresh-aquatic')
+            ->assertDontSee('hero-art')
             ->assertSee('rel="canonical"', false)
             ->assertSee('hreflang="ar"', false);
     }
@@ -52,6 +58,9 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertSee('<html lang="ar" dir="rtl">', false)
             ->assertSee('اكتشفوا عطراً يشبه', false)
+            ->assertSee('العود والأخشاب')
+            ->assertSee('العنبر والدفء')
+            ->assertSee('الانتعاش المائي')
             ->assertSee('href="http://localhost/en"', false);
     }
 
