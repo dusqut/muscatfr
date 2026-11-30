@@ -1,0 +1,351 @@
+{
+  "hero": {
+    "desktop_image": "/images/home/hero-desktop.webp",
+    "desktop_ratio": "16:9",
+    "mobile_image": "/images/home/hero-mobile.webp",
+    "mobile_ratio": "4:5",
+    "eyebrow": {
+      "en": "Curated in Muscat",
+      "ar": "مختارات من مسقط"
+    },
+    "title": {
+      "en": "Omani Heritage, Modern Perfumery.",
+      "ar": "إرثٌ عُماني بصياغة عطرية معاصرة."
+    },
+    "subtitle": {
+      "en": "Discover aged Arabian oud, French extrait houses, and signature scents crafted for Oman and the GCC.",
+      "ar": "اكتشفوا دهن العود المعتّق وأرقى دور العطور العالمية والمحلية المصممة لذوق الخليج."
+    },
+    "primary_cta": {
+      "label": {
+        "en": "Shop Bestsellers",
+        "ar": "تسوّقوا الأكثر مبيعاً"
+      },
+      "target": "#bestsellers"
+    },
+    "secondary_cta": {
+      "label": {
+        "en": "Shop All",
+        "ar": "تسوّقوا الكل"
+      },
+      "route": "store.shop"
+    }
+  },
+  "core_categories": [
+    {
+      "key": "oud-arabian",
+      "label": { "en": "Oud & Arabian", "ar": "العود والعطور العربية" },
+      "image": "/images/home/cat-oud-arabian.webp",
+      "ratio": "4:3",
+      "route": "store.oud-arabian",
+      "params": {}
+    },
+    {
+      "key": "french-designer",
+      "label": { "en": "French & Designer", "ar": "العطور الفرنسية" },
+      "image": "/images/home/cat-french-designer.webp",
+      "ratio": "4:3",
+      "route": "store.shop",
+      "params": { "category": "floral" }
+    },
+    {
+      "key": "niche-exclusive",
+      "label": { "en": "Niche & Exclusive", "ar": "عطور النيش" },
+      "image": "/images/home/cat-niche.webp",
+      "ratio": "4:3",
+      "route": "store.shop",
+      "params": { "category": "amber" }
+    },
+    {
+      "key": "perfume-oils",
+      "label": { "en": "Perfume Oils", "ar": "الأدهان العطرية" },
+      "image": "/images/home/cat-oils.webp",
+      "ratio": "4:3",
+      "route": "store.oud-arabian",
+      "params": {}
+    },
+    {
+      "key": "bakhoor-home",
+      "label": { "en": "Bakhoor & Home", "ar": "البخور ومعطرات المنزل" },
+      "image": "/images/home/cat-bakhoor.webp",
+      "ratio": "4:3",
+      "route": "store.shop",
+      "params": { "q": "Bakhoor" }
+    },
+    {
+      "key": "gift-sets",
+      "label": { "en": "Gift Sets", "ar": "أطقم الهدايا" },
+      "image": "/images/home/cat-gifts.webp",
+      "ratio": "4:3",
+      "route": "store.gifts",
+      "params": {}
+    }
+  ],
+  "bestsellers": [
+    {
+      "id": "mf-bs-01",
+      "brand": "DAR AL MUSCAT",
+      "name": { "en": "Hojari Reserve", "ar": "حوجري ريزيرف" },
+      "volume": { "en": "100ml EDP", "ar": "١٠٠ مل ماء عطر" },
+      "price_omr": "68.000",
+      "badge": { "en": "Bestseller", "ar": "الأكثر مبيعاً" },
+      "image": "/images/home/prod-01.webp",
+      "ratio": "4:5",
+      "route": "store.shop",
+      "params": { "category": "oud" }
+    },
+    {
+      "id": "mf-bs-02",
+      "brand": "MAISON AL QURUM",
+      "name": { "en": "Satin Taif Rose", "ar": "ساتان ورد الطائف" },
+      "volume": { "en": "100ml EDP", "ar": "١٠٠ مل ماء عطر" },
+      "price_omr": "54.500",
+      "badge": { "en": "New", "ar": "جديد" },
+      "image": "/images/home/prod-02.webp",
+      "ratio": "4:5",
+      "route": "store.shop",
+      "params": { "category": "floral" }
+    },
+    {
+      "id": "mf-bs-03",
+      "brand": "DHOFAR ATELIER",
+      "name": { "en": "Aged Cambodi Oud", "ar": "عود كمبودي معتّق" },
+      "volume": { "en": "12ml Tola", "ar": "١٢ مل تولة" },
+      "price_omr": "95.000",
+      "badge": { "en": "Omani Heritage", "ar": "تراث عُماني" },
+      "image": "/images/home/prod-03.webp",
+      "ratio": "4:5",
+      "route": "store.oud-arabian",
+      "params": {}
+    },
+    {
+      "id": "mf-bs-04",
+      "brand": "ATELIER MUTRAH",
+      "name": { "en": "Amber Saffron Elixir", "ar": "إكسير العنبر والزعفران" },
+      "volume": { "en": "75ml Extrait", "ar": "٧٥ مل خلاصة عطر" },
+      "price_omr": "72.000",
+      "badge": { "en": "Bestseller", "ar": "الأكثر مبيعاً" },
+      "image": "/images/home/prod-04.webp",
+      "ratio": "4:5",
+      "route": "store.shop",
+      "params": { "category": "amber" }
+    },
+    {
+      "id": "mf-bs-05",
+      "brand": "NIZWA PERFUMERY",
+      "name": { "en": "Majlis Royal Bakhoor", "ar": "بخور المجلس الملكي" },
+      "volume": { "en": "50g Bakhoor", "ar": "٥٠ جم بخور" },
+      "price_omr": "28.500",
+      "badge": { "en": "Omani Heritage", "ar": "تراث عُماني" },
+      "image": "/images/home/prod-05.webp",
+      "ratio": "4:5",
+      "route": "store.oud-arabian",
+      "params": {}
+    },
+    {
+      "id": "mf-bs-06",
+      "brand": "COAST OF SALALAH",
+      "name": { "en": "Monsoon Bergamot", "ar": "برغموت الخريف" },
+      "volume": { "en": "100ml EDP", "ar": "١٠٠ مل ماء عطر" },
+      "price_omr": "42.000",
+      "badge": null,
+      "image": "/images/home/prod-06.webp",
+      "ratio": "4:5",
+      "route": "store.shop",
+      "params": { "category": "fresh-aquatic" }
+    },
+    {
+      "id": "mf-bs-07",
+      "brand": "MAISON AL QURUM",
+      "name": { "en": "Velvet White Musk", "ar": "مسك أبيض مخملي" },
+      "volume": { "en": "50ml EDP", "ar": "٥٠ مل ماء عطر" },
+      "price_omr": "36.000",
+      "badge": { "en": "New", "ar": "جديد" },
+      "image": "/images/home/prod-07.webp",
+      "ratio": "4:5",
+      "route": "store.shop",
+      "params": {}
+    },
+    {
+      "id": "mf-bs-08",
+      "brand": "DAR AL MUSCAT",
+      "name": { "en": "Sovereign Smoked Leather", "ar": "جلد مدخن فاخر" },
+      "volume": { "en": "100ml EDP", "ar": "١٠٠ مل ماء عطر" },
+      "price_omr": "61.000",
+      "badge": null,
+      "image": "/images/home/prod-08.webp",
+      "ratio": "4:5",
+      "route": "store.shop",
+      "params": { "gender": "men" }
+    }
+  ],
+  "audiences": [
+    {
+      "key": "unisex",
+      "title": { "en": "Unisex", "ar": "للجنسين" },
+      "subtitle": { "en": "Shared signature compositions", "ar": "تركيبات عطرية متوازنة للجميع" },
+      "image": "/images/home/aud-unisex.webp",
+      "ratio": "3:4",
+      "route": "store.shop",
+      "params": { "gender": "unisex" }
+    },
+    {
+      "key": "men",
+      "title": { "en": "Men", "ar": "رجالي" },
+      "subtitle": { "en": "Resinous woods, spice & leather", "ar": "أخشاب راتنجية وتوابل وجلود" },
+      "image": "/images/home/aud-men.webp",
+      "ratio": "3:4",
+      "route": "store.shop",
+      "params": { "gender": "men" }
+    },
+    {
+      "key": "women",
+      "title": { "en": "Women", "ar": "نسائي" },
+      "subtitle": { "en": "Luminous florals & warm amber", "ar": "أزهار ناعمة وعنبر دافئ" },
+      "image": "/images/home/aud-women.webp",
+      "ratio": "3:4",
+      "route": "store.shop",
+      "params": { "gender": "women" }
+    }
+  ],
+  "spotlight": {
+    "eyebrow": { "en": "REGIONAL SPOTLIGHT", "ar": "إصدارات عُمانية مختارة" },
+    "title": { "en": "Omani Frankincense & Royal Oud", "ar": "اللبان العُماني والعود الملكي" },
+    "description": {
+      "en": "Crafted around green Hojari frankincense tears from Dhofar and richly aged heartwood, balanced for warm evening wear.",
+      "ar": "مجموعة مستوحاة من اللبان الحوجري الأخضر من ظفار والعود المعتّق، مصاغة للأمسيات الخاصة."
+    },
+    "cta_label": { "en": "Explore Collection", "ar": "استكشفوا المجموعة" },
+    "image": "/images/home/spotlight-oman.webp",
+    "ratio": "16:10",
+    "route": "store.oud-arabian",
+    "products": [
+      {
+        "id": "mf-sp-01",
+        "brand": "DHOFAR ATELIER",
+        "name": { "en": "Sacred Luban Sacra", "ar": "لبان ظفار المقدس" },
+        "volume": { "en": "100ml EDP", "ar": "١٠٠ مل ماء عطر" },
+        "price_omr": "74.000",
+        "badge": { "en": "Omani Heritage", "ar": "تراث عُماني" },
+        "image": "/images/home/spotlight-01.webp",
+        "ratio": "4:5",
+        "route": "store.oud-arabian",
+        "params": {}
+      },
+      {
+        "id": "mf-sp-02",
+        "brand": "DAR AL MUSCAT",
+        "name": { "en": "Sultanate Dehn Al Oud", "ar": "دهن العود السلطاني" },
+        "volume": { "en": "12ml Tola", "ar": "١٢ مل تولة" },
+        "price_omr": "115.000",
+        "badge": { "en": "Omani Heritage", "ar": "تراث عُماني" },
+        "image": "/images/home/spotlight-02.webp",
+        "ratio": "4:5",
+        "route": "store.oud-arabian",
+        "params": {}
+      },
+      {
+        "id": "mf-sp-03",
+        "brand": "NIZWA PERFUMERY",
+        "name": { "en": "Al Jabal Smoke & Myrrh", "ar": "دخان الجبل والمر" },
+        "volume": { "en": "50g Bakhoor", "ar": "٥٠ جم بخور" },
+        "price_omr": "32.000",
+        "badge": null,
+        "image": "/images/home/spotlight-03.webp",
+        "ratio": "4:5",
+        "route": "store.oud-arabian",
+        "params": {}
+      },
+      {
+        "id": "mf-sp-04",
+        "brand": "ATELIER MUTRAH",
+        "name": { "en": "Harbour Oud Nocturne", "ar": "عود مطرح الليلي" },
+        "volume": { "en": "100ml EDP", "ar": "١٠٠ مل ماء عطر" },
+        "price_omr": "64.500",
+        "badge": { "en": "New", "ar": "جديد" },
+        "image": "/images/home/spotlight-04.webp",
+        "ratio": "4:5",
+        "route": "store.shop",
+        "params": { "category": "oud" }
+      }
+    ]
+  },
+  "scent_families": [
+    {
+      "key": "woody",
+      "title": { "en": "Woody & Oud", "ar": "الأخشاب والعود" },
+      "notes": { "en": "Oud, Frankincense, Sandalwood", "ar": "عود، لبان، خشب الصندل" },
+      "image": "/images/home/scent-woody.webp",
+      "ratio": "1:1",
+      "route": "store.shop",
+      "params": { "category": "oud" }
+    },
+    {
+      "key": "amber",
+      "title": { "en": "Amber & Spicy", "ar": "العنبر والتوابل" },
+      "notes": { "en": "Amber, Saffron, Cardamom", "ar": "عنبر، زعفران، هيل" },
+      "image": "/images/home/scent-amber.webp",
+      "ratio": "1:1",
+      "route": "store.shop",
+      "params": { "category": "amber" }
+    },
+    {
+      "key": "floral",
+      "title": { "en": "Floral", "ar": "الأزهار" },
+      "notes": { "en": "Taif Rose, Jasmine, Blossom", "ar": "ورد الطائف، ياسمين، زهر البرتقال" },
+      "image": "/images/home/scent-floral.webp",
+      "ratio": "1:1",
+      "route": "store.shop",
+      "params": { "category": "floral" }
+    },
+    {
+      "key": "fresh",
+      "title": { "en": "Fresh & Citrus", "ar": "الانتعاش والحمضيات" },
+      "notes": { "en": "Bergamot, Sea Salt, Citrus", "ar": "برغموت، ملح البحر، حمضيات" },
+      "image": "/images/home/scent-fresh.webp",
+      "ratio": "1:1",
+      "route": "store.shop",
+      "params": { "category": "fresh-aquatic" }
+    },
+    {
+      "key": "musk",
+      "title": { "en": "Musk & Clean", "ar": "المسك والنقاء" },
+      "notes": { "en": "White Musk, Cotton, Powdery", "ar": "مسك أبيض، قطن، بودرة ناعمة" },
+      "image": "/images/home/scent-musk.webp",
+      "ratio": "1:1",
+      "route": "store.shop",
+      "params": {}
+    }
+  ],
+  "featured_brands": [
+    { "name": "Dar Al Muscat", "image": "/images/home/brand-01.svg", "route": "store.brands" },
+    { "name": "Dhofar Atelier", "image": "/images/home/brand-02.svg", "route": "store.brands" },
+    { "name": "Maison Al Qurum", "image": "/images/home/brand-03.svg", "route": "store.brands" },
+    { "name": "Nizwa Perfumery", "image": "/images/home/brand-04.svg", "route": "store.brands" },
+    { "name": "Atelier Mutrah", "image": "/images/home/brand-05.svg", "route": "store.brands" },
+    { "name": "Coast of Salalah", "image": "/images/home/brand-06.svg", "route": "store.brands" },
+    { "name": "Sohar Oils House", "image": "/images/home/brand-07.svg", "route": "store.brands" }
+  ],
+  "trust_badges": [
+    {
+      "icon": "shield",
+      "title": { "en": "100% Authentic", "ar": "أصلية ١٠٠٪" },
+      "description": { "en": "Direct from authorized houses", "ar": "مباشرة من الدور والموزعين المعتمدين" }
+    },
+    {
+      "icon": "truck",
+      "title": { "en": "Oman & GCC Delivery", "ar": "توصيل سريع في عُمان والخليج" },
+      "description": { "en": "Fast tracked shipping from Muscat", "ar": "شحن متتبّع وسريع من مسقط" }
+    },
+    {
+      "icon": "gift",
+      "title": { "en": "Luxury Gift Wrapping", "ar": "تغليف هدايا فاخر" },
+      "description": { "en": "Complimentary on gift orders", "ar": "مجاناً مع جميع طلبات الإهداء" }
+    },
+    {
+      "icon": "lock",
+      "title": { "en": "Secure Checkout", "ar": "دفع آمن ومشفر" },
+      "description": { "en": "OmanNet, Visa, Mastercard & Apple Pay", "ar": "عُمان نت، فيزا، ماستركارد و Apple Pay" }
+    }
+  ]
+}

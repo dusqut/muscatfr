@@ -52,7 +52,7 @@ class LaunchAccessTest extends TestCase
         $this->get('/ar')
             ->assertOk()
             ->assertSee('<html lang="ar" dir="rtl">', false)
-            ->assertSee('اكتشفوا عطراً يشبه', false);
+            ->assertSee('إرثٌ عُماني بصياغة عطرية معاصرة.', false);
     }
 
     public function test_invalid_password_does_not_grant_access(): void
