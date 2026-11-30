@@ -44,10 +44,10 @@
                 <a href="{{ route('store.stores', ['locale' => $locale]) }}">{{ __('store.navigation.find_store') }}</a>
                 <a href="{{ route('store.track-order', ['locale' => $locale]) }}">{{ __('store.navigation.track_order') }}</a>
                 <a href="{{ route('store.support', ['locale' => $locale]) }}">{{ __('store.navigation.support') }}</a>
-                @if ($storeNav['announcement']['enabled'])
-                    <a class="sf-utility-announcement" href="{{ $storeNav['announcement']['url'] }}">{{ $storeNav['announcement']['text'] }}</a>
-                @endif
             </nav>
+            @if ($storeNav['announcement']['enabled'])
+                <a class="sf-utility-announcement" href="{{ $storeNav['announcement']['url'] }}">{{ $storeNav['announcement']['text'] }}</a>
+            @endif
             <div class="sf-utility-meta">
                 <span class="sf-currency-badge" dir="ltr">{{ __('store.navigation.currency_label', ['currency' => $storeNav['currency']]) }}</span>
                 <a class="sf-language-link" href="{{ $switchUrl }}" lang="{{ $otherLocale }}">{{ __('store.navigation.language') }}</a>
