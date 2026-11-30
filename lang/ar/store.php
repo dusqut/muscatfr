@@ -21,7 +21,7 @@ return [
         'find_store' => 'موقع المتجر',
         'track_order' => 'تتبّع الطلب',
         'support' => 'دعم العملاء',
-        'currency_label' => 'العملة: :currency',
+        'currency_label' => 'ر.ع.: :currency',
         'search_label' => 'ابحثوا عن العطور والعلامات التجارية والمنتجات',
         'search_placeholder' => 'ابحثوا عن العطور، العلامات، المنتجات...',
         'search_submit' => 'بحث',

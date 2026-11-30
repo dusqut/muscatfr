@@ -21,7 +21,7 @@ return [
         'find_store' => 'Find Our Store',
         'track_order' => 'Track My Order',
         'support' => 'Customer Support',
-        'currency_label' => 'Currency: :currency',
+        'currency_label' => 'ر.ع.: :currency',
         'search_label' => 'Search perfumes, brands, products',
         'search_placeholder' => 'Search perfumes, brands, products...',
         'search_submit' => 'Search',

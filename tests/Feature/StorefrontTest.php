@@ -86,7 +86,8 @@ class StorefrontTest extends TestCase
             ->assertSee('Find Our Store')
             ->assertSee('Track My Order')
             ->assertSee('Customer Support')
-            ->assertSee('Currency: OMR')
+            ->assertSee('ر.ع.: OMR')
+            ->assertDontSee('Currency: OMR')
             ->assertSee('Shop All');
 
         $this->get('/ar')
@@ -98,7 +99,7 @@ class StorefrontTest extends TestCase
             ->assertSee('الأكثر مبيعاً')
             ->assertSee('الهدايا')
             ->assertSee('العروض')
-            ->assertSee('العملة: OMR');
+            ->assertSee('ر.ع.: OMR');
     }
 
     public function test_navigation_reflects_real_published_catalog_and_omits_unsupported_categories(): void
